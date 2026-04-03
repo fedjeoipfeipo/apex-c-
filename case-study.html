@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: APEX Performance System</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --text-main: #ededed;
+            --text-muted: #888888;
+            --accent: #E63327; /* APEX Red */
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Header */
+        header {
+            padding: 15vh 0 10vh;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .meta-tags {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 800px;
+        }
+
+        /* Quick Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            padding: 4rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .info-block span {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-block strong {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .content-block {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .content-block {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .content-block h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .content-block p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Visual Showcase / Palettes */
+        .palette {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #fff;
+            position: relative;
+        }
+        
+        .color-swatch span {
+            position: absolute;
+            bottom: -25px;
+            color: var(--text-muted);
+        }
+
+        /* Tech Stack Tags */
+        .tech-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Live Site CTA */
+        .cta-section {
+            padding: 15vh 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .cta-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #000;
+            text-decoration: none;
+            padding: 1.2rem 3rem;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: translateY(-5px);
+        }
+        
+        /* Fade in animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+        
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+    </style>
+</head>
+<body>
+
+    <header class="container fade-up">
+        <div class="meta-tags">
+            <span>Case Study</span>
+            <span>Web Development</span>
+        </div>
+        <h1>APEX Performance System</h1>
+        <p class="subtitle">A brutalist, high-performance landing page for an elite fitness brand, engineered for speed and precise visual impact.</p>
+    </header>
+
+    <div class="container info-grid fade-up delay-1">
+        <div class="info-block">
+            <span>Client</span>
+            <strong>APEX Concept</strong>
+        </div>
+        <div class="info-block">
+            <span>Role</span>
+            <strong>Creative Developer / UI Designer</strong>
+        </div>
+        <div class="info-block">
+            <span>Timeline</span>
+            <strong>1 Week</strong>
+        </div>
+        <div class="info-block">
+            <span>Deliverable</span>
+            <strong>Premium Landing Page</strong>
+        </div>
+    </div>
+
+    <section class="section container fade-up delay-2">
+        <h2 class="section-title">01. The Challenge</h2>
+        <div class="content-block">
+            <h3>Visualizing Discipline</h3>
+            <div>
+                <p>APEX isn't a friendly local gym. It is a system built for serious athletes. The challenge was to translate the concepts of relentless discipline, absolute strength, and unyielding focus into a digital interface.</p>
+                <p>The design needed to feel "intimidating" but highly premium—similar to digital campaigns executed by Nike Training or elite military-style fitness programs. Avoidability of rounded corners and soft colors was a strict requirement.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container">
+        <h2 class="section-title">02. Design Identity</h2>
+        <div class="content-block">
+            <h3>Brutal Anatomy</h3>
+            <div>
+                <p>The visual framework relies on a rigid grid and diagonal intersections using CSS `clip-path`, severing sections rather than smoothly transitioning them. The core typography pairs the massive, physical weight of <strong>Bebas Neue</strong> with the cold, data-driven precision of <strong>Space Mono</strong>.</p>
+                
+                <div class="palette">
+                    <div class="color-swatch" style="background: #080808; border: 1px solid #333;"><span>#080808</span></div>
+                    <div class="color-swatch" style="background: #111111; border: 1px solid #333;"><span>#111111</span></div>
+                    <div class="color-swatch" style="background: #E63327; color: #000;"><span>#E63327</span></div>
+                    <div class="color-swatch" style="background: #F0F0F0; color: #000;"><span>#F0F0F0</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container">
+        <h2 class="section-title">03. Technical Execution</h2>
+        <div class="content-block">
+            <h3>Zero Dependencies</h3>
+            <div>
+                <p>To guarantee instantaneous load times and buttery smooth performance, the entire application was built without heavy frameworks or libraries (No React, No Tailwind, No GSAP).</p>
+                <p>Animations were hard-coded using native browser APIs:</p>
+                <ul style="color: var(--text-muted); margin-left: 1.5rem; margin-bottom: 1.5rem; font-size: 1.1rem;">
+                    <li style="margin-bottom: 0.5rem"><strong>IntersectionObserver API</strong> handles all scroll-reveals with minimal memory footprint.</li>
+                    <li style="margin-bottom: 0.5rem"><strong>requestAnimationFrame</strong> powers the complex number counter interpolation.</li>
+                    <li style="margin-bottom: 0.5rem">Pure CSS <strong>@keyframes</strong> drive the continuous glitch effects and UI hover states.</li>
+                </ul>
+
+                <div class="tech-tags">
+                    <span class="tag">HTML5 Semi-antics</span>
+                    <span class="tag">Vanilla CSS / Variables</span>
+                    <span class="tag">Vanilla Javascript ES6+</span>
+                    <span class="tag">Zero Packages</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section container">
+        <h2 class="cta-text">Experience the System</h2>
+        <a href="index.html" class="btn">View Live Site</a>
+    </section>
+
+</body>
+</html>
